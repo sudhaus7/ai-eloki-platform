@@ -50,6 +50,10 @@ class ElokiClient implements ModelClientInterface {
         };
     }
 
+    /**
+     * @param array<string, mixed>|string $payload
+     * @param array<string, mixed>        $options
+     */
     private function doCompletionRequest(array|string $payload, array $options = []): RawHttpResult
     {
         if (\is_string($payload)) {
@@ -91,6 +95,12 @@ class ElokiClient implements ModelClientInterface {
     }
 
 
+    /**
+     * @param array<string, mixed> $options
+     * @param list<string>         $topLevelKeys
+     *
+     * @return array<string, mixed>
+     */
     private static function normalizeOllamaOptions(array $options, array $topLevelKeys): array
     {
         $topLevelOptions = [];

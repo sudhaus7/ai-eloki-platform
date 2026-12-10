@@ -37,12 +37,9 @@ class TokenUsageExtractor implements TokenUsageExtractorInterface
 
     /**
      * @param array{usage: array{
-     *     input_tokens?: int,
-     *     input_tokens_details?: array{
-     *         cached_tokens?: int,
-     *     },
-     *     output_tokens?: int,
-     *     output_tokens_details?: array{
+     *     prompt_tokens?: int,
+     *     completion_tokens?: int,
+     *     completion_tokens_details?: array{
      *         reasoning_tokens?: int,
      *     },
      *     total_tokens?: int,

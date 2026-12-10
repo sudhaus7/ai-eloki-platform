@@ -15,6 +15,7 @@ use Symfony\Contracts\HttpClient\ResponseInterface;
 
 class ModelCatalog implements ModelCatalogInterface {
 
+    /** @var list<array<string, mixed>> */
     protected array $modelCache = [];
 
     public function __construct(
@@ -48,11 +49,11 @@ class ModelCatalog implements ModelCatalogInterface {
             throw new ModelNotFoundException( \sprintf( 'Model "%s" not found.', $modelName ) );
         }
 
+        $capabilities = [];
         if(isset($payload['info']['meta']['capabilities'])) {
             if ( [] === $payload['info']['meta']['capabilities'] ) {
                 throw new InvalidArgumentException( 'The model information could not be retrieved from the Eloki API. Your Eloki server might be too old. Try upgrade it.' );
             }
-            $capabilities = [];
             $capabilities[] = Capability::INPUT_MESSAGES;
             foreach($payload['info']['meta']['capabilities'] as $capability=>$value) {
                 if ($value === true) {

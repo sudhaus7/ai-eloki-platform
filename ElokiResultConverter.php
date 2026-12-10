@@ -49,6 +49,9 @@ class ElokiResultConverter implements ResultConverterInterface{
             : $this->doConvertCompletion($data);
     }
 
+    /**
+     * @param array<string, mixed> $data
+     */
     private function doConvertCompletion(array $data): ResultInterface
     {
         if (!isset($data['choices'][0]['message'])) {
@@ -81,6 +84,10 @@ class ElokiResultConverter implements ResultConverterInterface{
 
         return $this->withFinishReason($myResult, FinishReasonMapper::map($data['choices'][0]['finish_reason'] ?? null));
     }
+
+    /**
+     * @param array<string, mixed> $data
+     */
     private function doConvertEmbeddings(array $data): ResultInterface
     {
         if ([] === $data['embeddings']) {
@@ -151,6 +158,12 @@ class ElokiResultConverter implements ResultConverterInterface{
         }
     }
 
+    /**
+     * @param list<mixed>          $toolCalls
+     * @param array<string, mixed> $data
+     *
+     * @return list<mixed>
+     */
     private function convertStreamToToolCalls(array $toolCalls, array $data): array
     {
         if (!isset($data['message']['tool_calls'])) {
